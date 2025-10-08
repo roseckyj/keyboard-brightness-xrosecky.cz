@@ -1,0 +1,13 @@
+{
+  "description": "Keyboard brightness slider for Lenovo Legion keyboards",
+  "name": "Legion Keyboard",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48"
+  ],
+  "url": "",
+  "uuid": "keyboard-brightness@xrosecky.cz",
+  "version": 1
+}
