@@ -21,15 +21,15 @@ export class LegionWrapper {
 
   // Try to set a value
   async setcolor (color) {
-    // if (this._processLock.locked) return;
     this.targetColor = color;
+    if (this._processLock.queueLength > 0) return;
 
-    await this._processLock.acquire()
+    // await this._processLock.acquire()
     color = this.targetColor;
     await this._pm.spawn(
       ['legion-kb-rgb', 'set', '-e', 'Static', '-c', [...color, ...color, ...color, ...color].map((a) => Math.round(a)).join(",")])
-      .wait_async()
-    await this._processLock.release()
+      .wait_async();
+    // await this._processLock.release()
   }
 
   async launchgui() {

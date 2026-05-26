@@ -34,4 +34,8 @@ export class Lock {
   get locked() {
     return this._locked;
   }
+
+  get queueLength() {
+    return this._cont.length;
+  }
 }
